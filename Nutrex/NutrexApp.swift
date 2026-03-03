@@ -1,32 +1,26 @@
-//
-//  NutrexApp.swift
-//  Nutrex
-//
-//  Created by Seif Eldeen Essam on 08/11/2025.
-//
-
-import SwiftUI
 import SwiftData
+import SwiftUI
 
 @main
 struct NutrexApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
-
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootTabView()
+                .modelContainer(for: [
+                    Food.self, Meal.self,
+                    WorkoutPlan.self, WorkoutSession.self, Exercise.self, ExerciseSet.self,
+                ])
         }
-        .modelContainer(sharedModelContainer)
+    }
+}
+
+struct RootTabView: View {
+    var body: some View {
+        TabView {
+            NutritionHomeView()
+                .tabItem { Label("Nutrition", systemImage: "fork.knife") }
+            WorkoutsHomeView()
+                .tabItem { Label("Workouts", systemImage: "dumbbell") }
+        }
     }
 }
